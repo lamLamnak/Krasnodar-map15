@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Интерактивная карта плато Лагонаки и достопримечательностей</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <style>
+        #map {
+            height: 600px;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Интерактивная карта плато Лагонаки и достопримечательностей</h1>
+<div id="map"></div>
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet-routing-machine/dist/leaflet-routing-machine.js"></script>
+<link rel="stylesheet" href="https://unpkg.com/leaflet-routing-machine/dist/leaflet-routing-machine.css" />
+
+<script>
+    var map = L.map('map').setView([44.0742, 40.1536], 8);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 18,
+        attribution: '© OpenStreetMap'
+    }).addTo(map);
+
+    var attractions = [
+        { name: "Поселок Лагонаки", coords: [44.0742, 40.1536], description: "Начальная точка маршрута." },
+        { name: "Орлиная полка", coords: [44.0560, 40.1450], description: "Уникальный природный обрыв с захватывающим видом." },
+        { name: "Гора Фишт", coords: [43.6682, 40.1006], description: "Одна из самых высоких вершин Кавказа." },
+        { name: "Сочинский дендрарий", coords: [43.5863, 39.7244], description: "Большой парк с разнообразными растениями." },
+        { name: "Плесецкие водопады", coords: [44.0423, 40.1305], description: "Живописные водопады в окрестностях." },
+        { name: "Старый парк в Кабардинке", coords: [44.4849, 37.9797], description: "Прекрасное место для прогулок у моря." },
+        { name: "Планческие скалы", coords: [44.0000, 39.5000], description: "Уникальные скальные образования." },
+        { name: "Красные скалы", coords: [44.0200, 39.4500], description: "Завораживающие красные скалы." },
+        { name: "Мотовский водопад", coords: [44.0860, 40.2500], description: "Живописный водопад в Мотовском районе." }
+    ];
+
+    attractions.forEach(function(attraction) {
+        L.marker(attraction.coords)
+            .addTo(map)
+            .bindPopup('<b>' + attraction.name + '</b><br>' + attraction.description);
+    });
+
+    var routeControl = L.control.routing({
+        waypoints: [
+            L.latLng(44.0742, 40.1536),
+            L.latLng(44.0560, 40.1450),
+            L.latLng(43.6682, 40.1006),
+            L.latLng(43.5863, 39.7244),
+            L.latLng(44.0423, 40.1305),
+            L.latLng(44.4849, 37.9797),
+            L.latLng(44.0000, 39.5000),
+            L.latLng(44.0200, 39.4500),
+            L.latLng(44.0860, 40.2500)
+        ],
+        routeWhileDragging: true
+    }).addTo(map);
+</script>
+
+</body>
+</html>
